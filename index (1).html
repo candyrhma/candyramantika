@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Candy Ramantika</title>
+
+<!-- ===== ICON / FAVICON ===== -->
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<!-- ===== FONT AWESOME ICON ===== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<!-- ===== AOS ANIMATION ===== -->
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css"/>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins, Arial, sans-serif;
+}
+body{
+    background:#f9f9f9;
+    color:#333;
+    line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#6d4300;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#fff;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    z-index:1000;
+}
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{
+    font-weight:700;
+    font-size:1.3rem;
+    color:#6d4300;
+}
+.links{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+.links a{
+    font-weight:500;
+    transition: color 0.3s;
+}
+.links a:hover{
+    color:#a0602b;
+}
+.contact-btn a{
+    background:#6d4300;
+    color:#fff;
+    padding:7px 15px;
+    border-radius:6px;
+    transition: background 0.3s;
+}
+.contact-btn a:hover{
+    background:#a0602b;
+}
+.hamburg{
+    display:none;
+    font-size:1.8rem;
+    cursor:pointer;
+}
+
+/* MOBILE MENU */
+.dropdown{
+    position:fixed;
+    inset:0;
+    background:#fff;
+    transform:translateY(-100%);
+    transition:.4s;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.dropdown .links{
+    flex-direction:column;
+    font-size:1.4rem;
+    gap:25px;
+}
+.cancel{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:2rem;
+    cursor:pointer;
+}
+
+/* HERO */
+#beranda{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(to right,#fff1e0,#ffd9b8);
+    padding:120px 20px 60px;
+    text-align:center;
+}
+.hero-container{
+    max-width:900px;
+}
+.profile-photo{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    border:4px solid #6d4300;
+    object-fit:cover;
+    margin:0 auto 30px;
+    display:block;
+    box-shadow:0 8px 20px rgba(109,67,0,0.2);
+}
+.hero-container h1{
+    font-size:2.8rem;
+    color:#6d4300;
+    margin-bottom:10px;
+}
+.hero-container .subtitle{
+    margin:10px 0 20px;
+    font-size:1.2rem;
+    color:#a0602b;
+    font-weight:500;
+}
+.hero-container p{
+    margin:20px 0;
+    font-size:1.05rem;
+}
+.btn{
+    margin:25px 0;
+}
+.btn button{
+    background:#6d4300;
+    color:#fff;
+    padding:12px 28px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+    transition: all 0.3s;
+}
+.btn button:hover{
+    background:#a0602b;
+    transform:translateY(-2px);
+    box-shadow:0 4px 12px rgba(109,67,0,0.3);
+}
+.social-links{
+    margin-top:20px;
+}
+.social-links a{
+    margin:0 10px;
+    font-size:1.4rem;
+    color:#6d4300;
+    transition: all 0.3s;
+}
+.social-links a:hover{
+    color:#a0602b;
+    transform:translateY(-3px);
+}
+
+/* SECTION */
+section{
+    padding:100px 20px;
+}
+
+/* TENTANG */
+#tentang{
+    background:#fff;
+}
+#tentang .about-content{
+    max-width:800px;
+    margin:auto;
+}
+#tentang p{
+    font-size:1.05rem;
+    margin-bottom:20px;
+    text-align:justify;
+}
+
+/* KEAHLIAN */
+#keahlian{
+    background:#fff4e6;
+}
+#keahlian ul{
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    max-width:1100px;
+    margin:0 auto 60px;
+}
+#keahlian li{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    display:flex;
+    gap:10px;
+    flex-direction:column;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    transition: all 0.3s;
+}
+#keahlian li:hover{
+    transform:translateY(-5px);
+    box-shadow:0 6px 20px rgba(0,0,0,.12);
+}
+#keahlian li .title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#6d4300;
+}
+#keahlian li .title i{
+    font-size:1.3rem;
+}
+#keahlian li .desc{
+    margin-left:28px;
+    font-size:0.95rem;
+    line-height:1.8;
+}
+
+/* GALLERY */
+.gallery-intro{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 40px;
+    font-size:1.05rem;
+}
+.design-gallery{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+.work-card{
+    background:#fff;
+    border-radius:14px;
+    padding:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,.1);
+    transition: all 0.3s;
+}
+.work-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+.work-card img,
+.work-card video{
+    width:100%;
+    height:auto;
+    max-height:420px;
+    object-fit:contain;
+    background:#ffffff;
+    border-radius:10px;
+    border:1px solid #e0e0e0;
+    display:block;
+    margin:auto;
+}
+
+.work-title{
+    margin-top:12px;
+    font-weight:600;
+    text-align:center;
+    font-size:1rem;
+    color:#6d4300;
+}
+.work-desc{
+    margin-top:6px;
+    text-align:center;
+    font-size:0.85rem;
+    color:#666;
+    line-height:1.5;
+}
+
+/* PENGALAMAN */
+#pengalaman{
+    background:#fff;
+}
+.experience-container{
+    max-width:900px;
+    margin:auto;
+}
+.job{
+    background:#fff4e6;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+}
+.job h3{
+    color:#6d4300;
+    margin-bottom:15px;
+    font-size:1.3rem;
+}
+.job ul{
+    padding-left:25px;
+    line-height:1.9;
+}
+.job ul li{
+    margin-bottom:8px;
+}
+
+/* KONTAK */
+#kontak{
+    background:#fff4e6;
+    text-align:center;
+}
+#kontak p{
+    margin-bottom:15px;
+    font-size:1.1rem;
+}
+#kontak a{
+    color:#6d4300;
+    font-weight:500;
+    transition: color 0.3s;
+}
+#kontak a:hover{
+    color:#a0602b;
+}
+
+/* FOOTER */
+footer{
+    background:#6d4300;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    font-size:0.9rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .links{display:none}
+    .hamburg{display:block}
+    .hero-container h1{font-size:2.2rem}
+    .hero-container .subtitle{font-size:1.05rem}
+    #keahlian ul{
+        grid-template-columns:1fr;
+    }
+    .design-gallery{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-container">
+        <div class="logo">Candy Ramantika</div>
+        <div class="links">
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#keahlian">Keahlian</a>
+            <a href="#karya">Karya</a>
+            <a href="#pengalaman">Pengalaman</a>
+            <div class="contact-btn"><a href="#kontak">Kontak</a></div>
+        </div>
+        <i class="fa-solid fa-bars hamburg" onclick="toggleMenu(true)"></i>
+    </div>
+
+    <div class="dropdown">
+        <div class="links">
+            <a href="#beranda" onclick="toggleMenu(false)">Beranda</a>
+            <a href="#tentang" onclick="toggleMenu(false)">Tentang</a>
+            <a href="#keahlian" onclick="toggleMenu(false)">Keahlian</a>
+            <a href="#karya" onclick="toggleMenu(false)">Karya</a>
+            <a href="#pengalaman" onclick="toggleMenu(false)">Pengalaman</a>
+            <a href="#kontak" onclick="toggleMenu(false)">Kontak</a>
+            <i class="fa-solid fa-xmark cancel" onclick="toggleMenu(false)"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="beranda">
+    <div class="hero-container" data-aos="fade-up">
+        <img src="fotoku.jpeg" alt="Candy Ramantika" class="profile-photo">
+        <h1>Halo, Saya Candy Ramantika</h1>
+        <p class="subtitle">Web Design • Administrasi & pengelolaan data </p>
+        <p>Senang bekerja dengan website, desain, dan administrasi digital dengan pendekatan yang rapi dan terstruktur.</p>
+        <div class="btn">
+            <button onclick="window.location.href='#kontak'">Hubungi Saya</button>
+        </div>
+        <div class="social-links">
+            <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:candyramantika@example.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" data-aos="fade-up">
+    <h2>Tentang Saya</h2>
+    <div class="about-content">
+        <p>
+            Halo, saya Candy Ramantika. Saya senang bekerja dengan hal-hal yang berkaitan dengan website, desain, dan administrasi digital. Saya tipe orang yang menghargai kerapian dan struktur dalam bekerja—agak detail memang, tapi menurut saya itu penting supaya hasilnya maksimal.
+        </p>
+        <p>
+            Saya sangat menikmati belajar hal baru, terutama yang berhubungan dengan teknologi atau tools digital. Saat menghadapi sistem atau platform baru, saya biasanya cepat beradaptasi dan excited untuk mengeksplorasi lebih dalam.
+        </p>
+        <p>
+            Dalam bekerja, saya nyaman bekerja mandiri maupun kolaborasi dalam tim. Yang penting bagi saya adalah menjaga kualitas dan memastikan setiap tugas terselesaikan dengan baik.
+        </p>
+    </div>
+</section>
+
+
+<!-- KEAHLIAN -->
+<section id="keahlian">
+    <h2>Keahlian</h2>
+
+    <ul data-aos="fade-up">
+        <li>
+            <div class="title">
+                <i class="fa-solid fa-code"></i> 
+                <strong>Website & Programming</strong>
+            </div>
+            <div class="desc">
+                Membuat website menggunakan HTML, CSS, JavaScript, dan PHP. Bisa membuat tampilan interaktif dan sistem sederhana seperti login, dashboard, dan database.
+            </div>
+        </li>
+
+        <li>
+            <div class="title">
+                <i class="fa-solid fa-bullhorn"></i> 
+                <strong>Affiliate Marketing</strong>
+            </div>
+            <div class="desc">
+                Sedang belajar dan mengeksplorasi konten promosi di TikTok.
+            </div>
+        </li>
+
+        <li>
+            <div class="title">
+                <i class="fa-solid fa-image"></i> 
+                <strong>Desain & Konten Visual</strong>
+            </div>
+            <div class="desc">
+                Mengedit desain menggunakan Canva dan mengedit video menggunakan CapCut dengan tools basic seperti teks, transisi, dan musik.
+            </div>
+        </li>
+
+        <li>
+            <div class="title">
+                <i class="fa-solid fa-table"></i> 
+                <strong>Administrasi & Data Entry</strong>
+            </div>
+            <div class="desc">
+                Menggunakan Microsoft Excel untuk mengelola data dengan fokus pada pengelolaan dasar. Membuat dan memelihara database seperti daftar anggota, inventaris, data klien, dan transaksi.
+            </div>
+        </li>
+
+        <li>
+            <div class="title">
+                <i class="fa-solid fa-file-word"></i> 
+                <strong>Microsoft Word & Laporan</strong>
+            </div>
+            <div class="desc">
+                Membuat surat resmi atau pribadi (lamaran, izin, pengantar), menyusun laporan atau dokumen kerja dengan formatting lengkap (heading, tabel, grafik), dan menambahkan logo, kop surat, header/footer.
+            </div>
+        </li>
+    </ul>
+</section>
+
+<!-- KARYA -->
+<section id="karya" style="background:#fff;">
+    <h2>Contoh Karya</h2>
+    <p class="gallery-intro">Berikut adalah beberapa contoh karya yang telah saya buat dalam berbagai bidang, mulai dari desain website, administrasi, hingga konten promosi digital.</p>
+
+    <div class="design-gallery" data-aos="fade-up">
+        <div class="work-card">
+            <img src="desain.png" alt="Poster Promosi Produk">
+            <div class="work-title">Poster Promosi Produk</div>
+            <div class="work-desc">Desain poster promosi produk skincare dengan visual menarik dan informasi lengkap menggunakan Canva</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="promooranye.png" alt="Banner Promo Diskon">
+            <div class="work-title">Banner Promo Diskon Live</div>
+            <div class="work-desc">Banner iklan promo diskon dengan desain eye-catching untuk meningkatkan engagement dan penjualan</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="fotovoucher.png" alt="Desain Voucher">
+            <div class="work-title">Desain Voucher Promo</div>
+            <div class="work-desc">Desain voucher promosi dengan elemen visual menarik untuk kampanye marketing</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="admin.png" alt="Sistem Dashboard Admin">
+            <div class="work-title">Sistem Dashboard Admin</div>
+            <div class="work-desc">Web sistem untuk admin yang sudah memesan, mengelola data dan monitoring dengan visualisasi statistik real-time</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="produk.png" alt="Website Katalog Produk">
+            <div class="work-title">Website Katalog Produk</div>
+            <div class="work-desc">Website katalog produk makanan dan minuman sebagai lanjutan dari Website Pawon Ibu dengan layout yang menarik</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="pawonibu.png" alt="Website Pawon Ibu">
+            <div class="work-title">Website Pawon Ibu</div>
+            <div class="work-desc">Website kuliner dengan kategori menu dan tampilan yang appetizing</div>
+        </div>
+        
+        <div class="work-card">
+            <video controls src="video.mp4"></video>
+            <div class="work-title">Video Konten Promosi</div>
+            <div class="work-desc">Video promosi toko dengan animasi teks dan desain visual yang eye-catching</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="EXCEL.png" alt="Excel Dashboard">
+            <div class="work-title">Dashboard Excel</div>
+            <div class="work-desc">Pengelolaan database dengan tabel terstruktur untuk daftar anggota, inventaris, dan data klien menggunakan Microsoft Excel</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="excel1.png" alt="Excel Report">
+            <div class="work-title">Laporan Data Terstruktur</div>
+            <div class="work-desc">Format laporan lengkap untuk data transaksi dan administrasi dengan keterangan dan catatan yang detail</div>
+        </div>
+        
+        <div class="work-card">
+            <img src="megasale.jpg" alt="Promo Mega Sale">
+            <div class="work-title">Konten Promo Mega Sale</div>
+            <div class="work-desc">Desain promosi 9.9 Mega Sale dengan elemen visual yang menarik perhatian</div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- PENGALAMAN  -->
+<section id="pengalaman" data-aos="fade-up">
+    <h2>Pengalaman</h2>
+    
+    <div class="experience-container">
+
+        <div class="job">
+            <h3><i class="fa-solid fa-building-columns"></i> Praktik Kerja Lapangan (PKL) – Pengembangan Website</h3>
+            <ul>
+                <li>Membuat dan mengembangkan website sesuai arahan pembimbing selama PKL</li>
+                <li>Mengerjakan tampilan halaman, struktur website, dan pengelolaan konten</li>
+                <li>Membuat sistem sederhana berbasis web untuk kebutuhan administrasi</li>
+                <li>Terbiasa menerima revisi dan menyelesaikan tugas sesuai target</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <h3><i class="fa-solid fa-utensils"></i> Proyek UAS – Website Pawon Ibu</h3>
+            <ul>
+                <li>Membuat website kuliner “Pawon Ibu” sebagai proyek Ujian Akhir Semester</li>
+                <li>Menyusun landing page, kategori menu, dan tampilan website</li>
+                <li>Mengembangkan website lanjutan berupa katalog produk makanan dan minuman</li>
+                <li>Fokus pada desain yang rapi, informatif, dan mudah digunakan</li>
+            </ul>
+        </div>
+
+        <div class="job">
+            <h3><i class="fa-solid fa-store"></i> Pengelolaan Penjualan Online Keluarga</h3>
+            <ul>
+                <li>Membantu orang tua menjual cabai secara online dari rumah</li>
+                <li>Mengelola informasi produk, harga, dan komunikasi dengan pembeli</li>
+                <li>Mencatat pesanan dan membantu administrasi penjualan sederhana</li>
+                <li>Melatih ketelitian, tanggung jawab, dan komunikasi digital</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- KONTAK -->
+<section id="kontak" data-aos="fade-up">
+    <h2>Hubungi Saya</h2>
+    <p><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:@ramhacandygmail.com">@ramhacandygmail.com</a></p>
+    <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: <a href="https://wa.me/6281233384534">+62 81233384534</a></p>
+    <p style="margin-top:20px; font-size:0.95rem; color:#666;">Jangan ragu untuk menghubungi saya jika ada pertanyaan atau ingin berkolaborasi!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 Candy Ramantika.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000, once:true});
+function toggleMenu(show){
+    document.querySelector(".dropdown").style.transform =
+    show ? "translateY(0)" : "translateY(-100%)";
+}
+
+// Smooth scrolling
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
